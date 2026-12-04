@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin">
+  <!-- LOGIN -->
+  <section id="login-view" class="login-box">
+    <h1>Admin Login</h1>
+    <form id="login-form">
+      <label>Admin key
+        <input type="password" name="key" required placeholder="Enter admin key">
+      </label>
+      <button class="btn" type="submit">Log in</button>
+      <p id="login-msg" class="err-text"></p>
+    </form>
+  </section>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden">
+    <header class="navbar">
+      <span class="logo">Admin Dashboard</span>
+      <nav class="admin-nav">
+        <a href="/" target="_blank">View site &#8599;</a>
+        <button id="logout-btn" class="btn small secondary">Log out</button>
+      </nav>
+    </header>
+
+    <div id="msg" class="alert hidden"></div>
+
+    <main class="admin-main">
+      <!-- PROFILE -->
+      <section class="panel">
+        <h2>Profile</h2>
+        <form id="profile-form" class="form-grid">
+          <label>Name * <input name="name" required></label>
+          <label>Title <input name="title"></label>
+          <label class="full">Bio <textarea name="bio" rows="3"></textarea></label>
+          <label>Email <input name="email" type="email"></label>
+          <label>GitHub URL <input name="github" placeholder="https://..."></label>
+          <label>LinkedIn URL <input name="linkedin" placeholder="https://..."></label>
+          <div class="full"><button class="btn" type="submit">Save profile</button></div>
+        </form>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="panel">
+        <h2>Skills</h2>
+        <form id="skills-form" class="form-grid">
+          <input type="hidden" name="id">
+          <label>Skill name * <input name="name" required></label>
+          <label>Level (0-100) * <input name="level" type="number" min="0" max="100" required></label>
+          <label>Category <input name="category" placeholder="Frontend, Backend..."></label>
+          <div class="full">
+            <button class="btn" type="submit">Save skill</button>
+            <button class="btn secondary cancel-btn" type="button">Cancel edit</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Name</th><th>Level</th><th>Category</th><th>Actions</th></tr></thead>
+            <tbody id="skills-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="panel">
+        <h2>Projects</h2>
+        <form id="projects-form" class="form-grid">
+          <input type="hidden" name="id">
+          <label>Title * <input name="title" required></label>
+          <label>Tech stack (comma separated) <input name="techStack" placeholder="HTML, CSS, JS"></label>
+          <label class="full">Description * <textarea name="description" rows="3" required></textarea></label>
+          <label>Live URL <input name="liveUrl" placeholder="https://..."></label>
+          <label>Repo URL <input name="repoUrl" placeholder="https://..."></label>
+          <div class="full">
+            <button class="btn" type="submit">Save project</button>
+            <button class="btn secondary cancel-btn" type="button">Cancel edit</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Title</th><th>Tech stack</th><th>Links</th><th>Actions</th></tr></thead>
+            <tbody id="projects-table"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS -->
+      <section class="panel">
+        <h2>Achievements</h2>
+        <form id="achievements-form" class="form-grid">
+          <input type="hidden" name="id">
+          <label>Title * <input name="title" required></label>
+          <label>Date <input name="date" type="month"></label>
+          <label class="full">Description <textarea name="description" rows="2"></textarea></label>
+          <div class="full">
+            <button class="btn" type="submit">Save achievement</button>
+            <button class="btn secondary cancel-btn" type="button">Cancel edit</button>
+          </div>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Title</th><th>Date</th><th>Description</th><th>Actions</th></tr></thead>
+            <tbody id="achievements-table"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

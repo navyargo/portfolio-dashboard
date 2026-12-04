@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a href="#home" class="logo" id="nav-name">Portfolio</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Open menu">&#9776;</button>
+    <nav id="nav-links">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#achievements">Achievements</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div id="load-error" class="alert err hidden">Could not load portfolio content. Please try again later.</div>
+
+  <section id="home" class="hero">
+    <h1 id="name">Loading...</h1>
+    <p id="title" class="subtitle"></p>
+    <a href="#projects" class="btn">View my work</a>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About Me</h2>
+    <p id="bio"></p>
+  </section>
+
+  <section id="skills" class="section">
+    <h2>Skills</h2>
+    <div id="skills-list" class="skills-grid"></div>
+  </section>
+
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <div id="projects-list" class="card-grid"></div>
+  </section>
+
+  <section id="achievements" class="section">
+    <h2>Achievements</h2>
+    <ul id="achievements-list" class="timeline"></ul>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <div id="contact-links" class="contact-links"></div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> <span id="footer-name"></span></p>
+  </footer>
+
+  <script src="js/portfolio.js"></script>
+</body>
+</html>
